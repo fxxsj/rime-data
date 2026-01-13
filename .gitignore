@@ -1,0 +1,40 @@
+# Rime 用户自定义文件
+wubi091_user.dict.yaml
+
+# 备份目录
+backups/
+
+# 编译后的数据库
+*.userdb/
+build/
+
+# 系统临时文件
+.DS_Store
+Thumbs.db
+
+# macOS 元数据
+._*
+
+# 编辑器临时文件
+*.swp
+*.swo
+*~
+
+# 系统生成的文件
+installation.yaml
+sync/
+
+# 备份文件
+*.bak
+*.backup
+*.old
+*.disabled
+
+# 压缩文件
+*.zip
+*.tar.gz
+*.rar
+
+# 日志文件
+*.log
+test_ignore.yaml
