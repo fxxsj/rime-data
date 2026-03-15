@@ -128,6 +128,16 @@ else
     cp "$SOURCE_DIR"/*.schema.yaml "$TARGET_DIR/"
 fi
 
+# 初始化用户词库（从 .example 模板创建，不覆盖已有文件）
+for example_file in "$SOURCE_DIR"/*.dict.yaml.example; do
+    [ -f "$example_file" ] || continue
+    dict_file="${example_file%.example}"
+    if [ ! -f "$dict_file" ]; then
+        cp "$example_file" "$dict_file"
+        echo "    ✓ 已从模板创建: $(basename "$dict_file")"
+    fi
+done
+
 # 复制词库文件
 echo "  [3/4] 复制词库..."
 if [ "$PLATFORM" = "linux" ]; then
